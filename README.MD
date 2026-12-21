@@ -8,12 +8,10 @@ He reconstruido por fotogrametría un mando de PS4 con acabado de camuflaje. Al 
 
 El proyecto utiliza **Unreal Engine 5.8** para Windows, Meta XR Plugin 1.207.0 y Meta XR Simulator v81. El mapa de inicio y de juego es `L_MR`.
 
-1. Coloca la carpeta `meta_xr_simulator_windows_81.0.0.865.254` de la plantilla junto a `Practica6.uproject`. El simulador queda fuera del repositorio.
-2. Abre `LanzarConSimulador.bat` para entrar directamente en el salón. También puedes abrir `ElegirHabitacion.bat` y pulsar **1** para el salón, **2** para el dormitorio o **3** para la sala de juegos.
-3. Espera a que se cargue la habitación en **SyntheticEnvironmentServer**. Deja esa ventana abierta y selecciona **Play → VR Preview** en Unreal.
-4. Para cambiar de habitación, sal de VR Preview, cierra el editor y vuelve a abrir el selector. La habitación debe estar en marcha antes de iniciar la sesión XR.
+1. Abre `LanzarConSimulador.bat` para entrar directamente en el salón. También puedes abrir `ElegirHabitacion.bat` y pulsar **1** para el salón, **2** para el dormitorio o **3** para la sala de juegos.
+2. Para cambiar de habitación, sal de VR Preview, cierra el editor y vuelve a abrir el selector. La habitación debe estar en marcha antes de iniciar la sesión XR.
 
-Si el motor está fuera de la ruta habitual, el lanzador admite la variable `UE_ROOT` y también puede abrir el proyecto mediante la asociación de archivos de Windows. La carpeta `Plugins/MetaXR` corresponde a la plantilla de la asignatura. En una copia recién clonada, si Unreal avisa de módulos ausentes, completa esa carpeta con la misma versión precompilada de la plantilla. El archivo `.gitignore` excluye binarios y bibliotecas.
+Si el motor está fuera de la ruta habitual, el lanzador admite la variable `UE_ROOT` y también puede abrir el proyecto mediante la asociación de archivos de Windows. El archivo `.gitignore` excluye binarios y bibliotecas.
 
 ## Controles
 
@@ -24,17 +22,18 @@ Si el motor está fuera de la ruta habitual, el lanzador admite la variable `UE_
 | Mostrar u ocultar la geometría de MRUK | Y | — | H |
 | Mostrar u ocultar la ficha del mando | — | B | I |
 
-**Reinicio con teclado en VR Preview.** He comprobado que el mando vuelve a la mesa tanto con **R** como con **K**. Para probarlo, mueve el mando y suéltalo fuera de la mesa. Usa **Alt + Tab** para seleccionar la ventana **Practica6 Preview** de Unreal y pulsa **R** o **K**. Si tienes activa la ventana **Meta XR Simulator**, la tecla **R** eleva el visor.
+**Reinicio con teclado en VR Preview.** He comprobado que el mando vuelve a la mesa tanto con **R** como con **K**. Para probarlo, mueve el mando y suéltalo fuera de la mesa. Usa **Alt + Tab** para seleccionar la ventana **Practica6 Preview** de Unreal y pulsa **R** o **K**. Si tienes activa la ventana **Meta XR Simulator**, la tecla **R** eleva el visor, y la tecla K no responde, pero si estas en el VR Preview funcionan ambas teclas, por lo que funcionaria en un entorno VR real.
 
 ## Captura y escala
 
-Importé **196 fotografías** en RealityScan. El componente final reúne **187 cámaras alineadas** y 20 puntos de control. Para unir las tomas de ambas caras utilicé referencias reconocibles del mando, como los botones, las empuñaduras y la barra luminosa.
+Importé **196 fotografías** en RealityScan. El componente final reúne **187 cámaras alineadas** y 20 puntos de control. Para unir las tomas de ambas caras utilicé referencias reconocibles del mando, como los botones, las empuñaduras y la barra luminosa. Tuve que crear este componente final manualmente ya que el alineamiento inicial me creó 4 componentes con unas 45 fotos cada uno. Lo que creo que dio el problema es que Reality Scan no detectó con mis imagenes la union de la parte de abajo del mando con la de arriba.
 
 | Referencia | Medida física aproximada | Medida en RealityScan |
 | --- | ---: | ---: |
 | Extremos de la barra luminosa, usada para fijar la escala | 50 mm | 50,008 mm |
 | Centros de los botones cruz y triángulo, usados para comprobarla | 25 mm | 26,024 mm |
 
+Como no tenía una regla por casa utilicé como referencia las medidas oficiales de los mandos de ps4. Por eso en mis imagenes no hay referencia de medida.
 La segunda medida quedó desactivada como restricción para comprobar la escala de forma independiente. La diferencia es de aproximadamente **1 mm**. En Unreal, el mando mide **15,52 × 11,01 × 5,64 cm**, con la base en Z = 0.
 
 ## De la reconstrucción al modelo interactivo
@@ -50,7 +49,7 @@ Simplifiqué la malla original y reproyecté el color y las normales sobre el mo
 | Unreal · LOD2 | 12.490 | Color y normales 2048 × 2048 | 0,12 |
 | Unreal · LOD3 | 4.996 | Color y normales 2048 × 2048 | 0,05 |
 
-La malla [SM_Relieve](Content/Fotogrametria/SM_Relieve.uasset) tiene cuatro niveles generados en Unreal. Comparten el material `M_Relieve`, con rugosidad de 0,7 y mapa de normales sin sRGB. Nanite está desactivado. El recuento de LOD0 en el editor difiere en cuatro triángulos del FBX de partida.
+La malla SM_Relieve tiene cuatro niveles generados en Unreal. Comparten el material `M_Relieve`, con rugosidad de 0,7 y mapa de normales sin sRGB. Nanite está desactivado. El recuento de LOD0 en el editor difiere en cuatro triángulos del FBX de partida.
 
 También se conservan los [cuatro FBX exportados desde RealityScan](Fotogrametria/Lods). Sus texturas de color están incrustadas en cada archivo.
 
