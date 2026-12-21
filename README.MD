@@ -1,46 +1,97 @@
-# Práctica 3 – Interacción VR
+# Práctica 6 · Un DualShock 4 en realidad mixta
 
-## Descripción del proyecto
+**Guillermo Calleja Crespo** · Dispositivos y Formatos · Universidad de Burgos
 
-Proyecto desarrollado en Unreal Engine utilizando la plantilla XR, cuyo objetivo es implementar diferentes minijuegos y elementos interactivos mediante realidad virtual, sistemas de agarre y físicas.
+He reconstruido por fotogrametría un mando de PS4 con acabado de camuflaje. Al entrar en el salón, el mando aparece sobre la mesa del comedor, a la derecha de la vista inicial. Se puede coger, girar para examinar los detalles y soltar sobre los muebles o el suelo. La ficha que lo acompaña se puede ocultar para verlo de cerca.
 
-## Funcionalidades implementadas
+## Cómo abrir la experiencia
 
-### 1. Bolos
+El proyecto utiliza **Unreal Engine 5.8** para Windows, Meta XR Plugin 1.207.0 y Meta XR Simulator v81. El mapa de inicio y de juego es `L_MR`.
 
-- Implementación de una bola con un componente de agarre (`BP_GrabComponent`) para que el jugador pueda cogerla y manipularla.
-- Los bolos cuentan con físicas que permiten que sean derribados al recibir el impacto de la bola.
-- Interacción basada en el comportamiento físico de los objetos.
+1. Coloca la carpeta `meta_xr_simulator_windows_81.0.0.865.254` de la plantilla junto a `Practica6.uproject`. El simulador queda fuera del repositorio.
+2. Abre `LanzarConSimulador.bat` para entrar directamente en el salón. También puedes abrir `ElegirHabitacion.bat` y pulsar **1** para el salón, **2** para el dormitorio o **3** para la sala de juegos.
+3. Espera a que se cargue la habitación en **SyntheticEnvironmentServer**. Deja esa ventana abierta y selecciona **Play → VR Preview** en Unreal.
+4. Para cambiar de habitación, sal de VR Preview, cierra el editor y vuelve a abrir el selector. La habitación debe estar en marcha antes de iniciar la sesión XR.
 
-### 2. Mr. Potato
+Si el motor está fuera de la ruta habitual, el lanzador admite la variable `UE_ROOT` y también puede abrir el proyecto mediante la asociación de archivos de Windows. La carpeta `Plugins/MetaXR` corresponde a la plantilla de la asignatura. En una copia recién clonada, si Unreal avisa de módulos ausentes, completa esa carpeta con la misma versión precompilada de la plantilla. El archivo `.gitignore` excluye binarios y bibliotecas.
 
-- Incorporación de las diferentes piezas del personaje: ojos, orejas, nariz y demás componentes.
-- Implementación de un collider en el cuerpo de Mr. Potato que permite detectar cuándo se introducen las piezas en su zona de interacción.
-- Cuando el jugador suelta una pieza dentro de dicho collider, esta queda unida al cuerpo mediante el sistema de agarre y acoplamiento de componentes (`Attach Actor To Component`).
-- Posibilidad de colocar y reorganizar las diferentes partes del personaje mediante interacción VR.
+## Controles
 
-### 3. Wreck-It Ralph
+| Acción | Mando izquierdo | Mando derecho | Teclado |
+| --- | --- | --- | --- |
+| Coger y soltar | Mantener y soltar el grip | Mantener y soltar el grip | — |
+| Volver a la posición inicial | X | A | R o K |
+| Mostrar u ocultar la geometría de MRUK | Y | — | H |
+| Mostrar u ocultar la ficha del mando | — | B | I |
 
-- Implementación de objetos destructibles mediante el sistema de fractura de Unreal Engine (Chaos Destruction).
-- Utilización de Geometry Collections para dividir los objetos en diferentes fragmentos.
-- Configuración de la fractura mediante el método Uniform Voronoi.
-- Incorporación de una estatua y una piñata como elementos destructibles.
-- **Piñata:** se fractura correctamente al recibir un impacto, generando numerosos fragmentos.
-- **Estatua:** aunque se ha configurado su fractura y se generan los fragmentos, al recibir un impacto el objeto desaparece visualmente en lugar de mostrar correctamente la rotura. No he conseguido solucionar este comportamiento durante el desarrollo. Como la piñata se fractura bien, asumo que es un problema relacionado con la estatua.
+**Reinicio con teclado en VR Preview.** He comprobado que el mando vuelve a la mesa tanto con **R** como con **K**. Para probarlo, mueve el mando y suéltalo fuera de la mesa. Usa **Alt + Tab** para seleccionar la ventana **Practica6 Preview** de Unreal y pulsa **R** o **K**. Si tienes activa la ventana **Meta XR Simulator**, la tecla **R** eleva el visor.
 
-### 4. Diana y dardos
+## Captura y escala
 
-- Incorporación de dos dianas con diferentes disposiciones dentro del escenario.
-- Sistema de detección de impactos mediante `On Component Hit`.
-- Los dardos quedan fijados a la diana al entrar en contacto con ella.
-- Sistema de puntuación acumulativa que aumenta 10 puntos por cada impacto.
-- Visualización de la puntuación directamente en la diana mediante un componente `TextRender`.
+Importé **196 fotografías** en RealityScan. El componente final reúne **187 cámaras alineadas** y 20 puntos de control. Para unir las tomas de ambas caras utilicé referencias reconocibles del mando, como los botones, las empuñaduras y la barra luminosa.
 
-Se han implementado dos situaciones:
+| Referencia | Medida física aproximada | Medida en RealityScan |
+| --- | ---: | ---: |
+| Extremos de la barra luminosa, usada para fijar la escala | 50 mm | 50,008 mm |
+| Centros de los botones cruz y triángulo, usados para comprobarla | 25 mm | 26,024 mm |
 
-- **Diana horizontal:** un dardo cae automáticamente al comenzar la experiencia, mostrando el funcionamiento del impacto y la actualización de la puntuación.
-- **Diana vertical:** el jugador puede agarrar los dardos colocados en el suelo, acercarlos a la diana y soltarlos para que queden clavados y se contabilice la puntuación.
+La segunda medida quedó desactivada como restricción para comprobar la escala de forma independiente. La diferencia es de aproximadamente **1 mm**. En Unreal, el mando mide **15,52 × 11,01 × 5,64 cm**, con la base en Z = 0.
 
-## Controles e interacción
+## De la reconstrucción al modelo interactivo
 
-La interacción con los diferentes elementos se realiza mediante los sistemas de agarre de la plantilla XR, permitiendo recoger, manipular y soltar objetos dentro del entorno virtual.
+Simplifiqué la malla original y reproyecté el color y las normales sobre el modelo optimizado. El mapa de normales conserva detalles pequeños, como el relieve de los botones, sin tener que dibujar los 17,6 millones de triángulos originales en realidad mixta.
+
+| Malla | Triángulos | Resolución por textura | Screen Size |
+| --- | ---: | --- | ---: |
+| Original · Model 4 | 17.573.712 | Color 8192 × 8192 | — |
+| Optimizada · Model 7 (FBX) | 49.968 | Color y normales 2048 × 2048 | — |
+| Unreal · LOD0 | 49.964 | Color y normales 2048 × 2048 | 1,00 |
+| Unreal · LOD1 | 24.982 | Color y normales 2048 × 2048 | 0,27 |
+| Unreal · LOD2 | 12.490 | Color y normales 2048 × 2048 | 0,12 |
+| Unreal · LOD3 | 4.996 | Color y normales 2048 × 2048 | 0,05 |
+
+La malla [SM_Relieve](Content/Fotogrametria/SM_Relieve.uasset) tiene cuatro niveles generados en Unreal. Comparten el material `M_Relieve`, con rugosidad de 0,7 y mapa de normales sin sRGB. Nanite está desactivado. El recuento de LOD0 en el editor difiere en cuatro triángulos del FBX de partida.
+
+También se conservan los [cuatro FBX exportados desde RealityScan](Fotogrametria/Lods). Sus texturas de color están incrustadas en cada archivo.
+
+| FBX de RealityScan | Triángulos | Textura de color |
+| --- | ---: | ---: |
+| LOD0 | 49.968 | 2048 × 2048 |
+| LOD1 | 24.982 | 2048 × 2048 |
+| LOD2 | 12.490 | 2048 × 2048 |
+| LOD3 | 6.244 | 1024 × 1024 |
+
+## Integración en la habitación
+
+- **Passthrough y escena.** `BP_GameModeMR` usa `BP_XRPawnMR`. Al empezar se activa el passthrough persistente. `BP_GestorMR` carga la habitación y reintenta cada tres segundos si falla.
+- **Colocación.** El gestor busca los anclajes `FLOOR` y `TABLE`. Calcula la cara superior de la mesa y sitúa el mando medio centímetro por encima para que se apoye por gravedad. Si falta la mesa, el destino es un punto del suelo a 80 cm delante del jugador.
+- **Interacción.** `BP_Relieve` utiliza el componente de agarre de la plantilla, una caja de colisión sencilla y la masa de 4 kg indicada en el ejercicio. Al reiniciarse, suelta el objeto, recupera su transformación inicial y anula las velocidades lineal y angular. Si cae más de un metro por debajo del suelo, vuelve automáticamente.
+
+## Mejoras
+
+- **Ficha informativa.** `BP_FichaInfo` sigue al mando a 42 cm de altura y gira en horizontal para que se pueda leer desde diferentes posiciones. Muestra el modelo, su acabado, el número de fotos y los niveles de detalle. Se puede ocultar y carece de colisión.
+- **Inspección de la habitación.** Se puede alternar entre el entorno visible por passthrough y la geometría de MRUK durante la partida. Las colisiones se mantienen en ambos casos.
+- **Presentación y acceso.** Ajusté la luz direccional a 1 lux y la intensidad del Sky Light a 0,3 para conservar el contraste del camuflaje. El selector permite elegir cualquiera de las tres habitaciones sin editar el lanzador.
+
+## Material de entrega
+
+- [FBX optimizado, texturas PNG y niveles de detalle](Fotogrametria)
+- [Nivel, Blueprints, materiales y controles de Unreal](Content/Fotogrametria)
+- **Fotografías y malla original** · Pendiente de añadir el enlace de OneDrive con las fotos, el OBJ, su MTL y la textura 8K.
+
+## Comparativa y capturas
+
+| Reconstrucción original | Modelo optimizado |
+| --- | --- |
+| Model 4 · 17.573.712 triángulos | Model 7 · 49.968 triángulos |
+| ![Original en RealityScan](Capturas/Original.png) | ![Optimizado en RealityScan](Capturas/Optimizado.png) |
+
+| Salón con passthrough | Misma vista con la geometría de MRUK |
+| --- | --- |
+| ![Mando sobre la mesa del salón](Capturas/Salon.png) | ![Geometría de MRUK en el salón](Capturas/Salon-MRUK.png) |
+
+### Segunda habitación
+
+| Sala de juegos con passthrough | Sala de juegos con la geometría de MRUK |
+| --- | --- |
+| ![Mando en la sala de juegos](Capturas/Segunda-habitacion.png) | ![Geometría de MRUK en la sala de juegos](Capturas/Segunda-habitacion-MRUK.png) |
