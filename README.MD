@@ -76,7 +76,7 @@ También se conservan los [cuatro FBX exportados desde RealityScan](Fotogrametri
 
 - [FBX optimizado, texturas PNG y niveles de detalle](Fotogrametria)
 - [Nivel, Blueprints, materiales y controles de Unreal](Content/Fotogrametria)
-- **Fotografías y malla original** · Pendiente de añadir el enlace de OneDrive con las fotos, el OBJ, su MTL y la textura 8K.
+- **Fotografías y malla original** · En el enlace a OneDrive que hay en el PDF.
 
 ## Comparativa y capturas
 
