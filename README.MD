@@ -2,7 +2,7 @@
 
 **Guillermo Calleja Crespo** · Dispositivos y Formatos · Universidad de Burgos
 
-He reconstruido por fotogrametría un mando de PS4 con acabado de camuflaje. Al entrar en el salón, el mando aparece sobre la mesa del comedor, a la derecha de la vista inicial. Se puede coger, girar para examinar los detalles y soltar sobre los muebles o el suelo. La ficha que lo acompaña se puede ocultar para verlo de cerca.
+He reconstruido por fotogrametría un mando de PS4 con acabado de camuflaje. Al entrar en el salón, el mando aparece sobre la mesa del comedor, a la derecha de la vista inicial. Se puede coger, girar para examinar los detalles y soltar sobre los muebles o el suelo. La ficha que lo acompaña se puede ocultar para verlo de cerca. Aunque la practica indica usar un objeto que mida entre un zapato y una silla, intenté realizar la fotogrametría al principio con una PlayStation y no me lo detectaba nada bien. Por eso decidí utilizar un mando de play4, que me pareció más sencillo para hacer las fotos, después realicé el mayor numero de fotos que pude por si acaso.
 
 ## Cómo abrir la experiencia
 
@@ -85,7 +85,7 @@ También se conservan los [cuatro FBX exportados desde RealityScan](Fotogrametri
 | Model 4 · 17.573.712 triángulos | Model 7 · 49.968 triángulos |
 | ![Original en RealityScan](Capturas/Original.png) | ![Optimizado en RealityScan](Capturas/Optimizado.png) |
 
-| Salón con passthrough | Misma vista con la geometría de MRUK |
+| Salón con passthrough | Misma sala con la geometría de MRUK |
 | --- | --- |
 | ![Mando sobre la mesa del salón](Capturas/Salon.png) | ![Geometría de MRUK en el salón](Capturas/Salon-MRUK.png) |
 
